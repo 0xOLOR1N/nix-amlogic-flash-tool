@@ -35,13 +35,13 @@ lsusb | grep -i amlogic
 ### 4. Flash
 
 ```bash
-nix run .#adnl-flash-tool -- -p /path/to/firmware.img
+nix run . -- -p /path/to/firmware.img
 ```
 
 Or with options:
 
 ```bash
-nix run .#adnl-flash-tool -- -p /path/to/firmware.img -r 1 -e 1
+nix run . -- -p /path/to/firmware.img -r 1 -e 1
 ```
 
 | Flag | Description | Default |
@@ -61,7 +61,6 @@ First boot after flashing takes 3-5 minutes.
 |---------|-------------|
 | `nix run . -- -p <img>` | Flash firmware via USB (ADNL protocol) |
 | `nix run .#install-udev-rules` | Install udev rules for Amlogic USB access |
-| `nix run .#install-udev-rules -- --dry-run` | Preview udev rules without installing |
 | `nix build .` | Build the flash tool package |
 
 ## How It Works
