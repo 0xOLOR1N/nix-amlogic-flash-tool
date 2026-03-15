@@ -21,7 +21,7 @@ nix run .#install-udev-rules
 ### 2. Enter burn mode
 
 1. Unplug the box from power completely
-2. Insert a toothpick into the **reset/update** pinhole (back or bottom of the box)
+2. Insert a toothpick into the **reset/update** pinhole (inside the AV socket)
 3. While holding the button, connect the USB OTG port to your PC
 4. Hold for 5-10 seconds, then release
 
@@ -73,9 +73,8 @@ The flake fetches the [Amlogic flash tools](https://github.com/PowderLinux/Amlog
 - Device not detected. Check USB cable (must be data, not charge-only), try a different port, re-enter burn mode.
 
 **Device not showing in `lsusb`**
-- Make sure you're using the **OTG** USB port on the box, not the regular USB-A ports.
+- Make sure you're using the **OTG** USB port on the box (closest to AV socket), not the regular USB-A ports.
 - Try holding the reset button longer (10+ seconds).
-- Some models require opening the case to access the reset button on the mainboard.
 
 **Permission denied**
 - Run `nix run .#install-udev-rules` to install udev rules, then re-plug the device.
@@ -84,4 +83,3 @@ The flake fetches the [Amlogic flash tools](https://github.com/PowderLinux/Amlog
 
 - Flash tools hosted by [**PowderLinux**](https://github.com/PowderLinux/Amlogic-Flash-Tools-Backup) — backup of Amlogic flash tools for Linux. The original tool authors are unknown (see [upstream credits](https://github.com/PowderLinux/Amlogic-Flash-Tools-Backup#credits)).
 - `adnl_burn_pkg` binary by **Amlogic, Inc.**
-- Nix flake packaging by this repo.
